@@ -28,7 +28,7 @@ jobs:
         output_dir: ./data
         ignore_repositories: adamws,adamws.github.io,ci-sandbox
         ignore_archived: true
-        data_only: true
+        mode: data
     - name: Cleanup languages data
       run: |
         python scripts/clean_languages.py -in data/repositories.json
