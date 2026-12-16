@@ -34,6 +34,9 @@ jobs:
         python scripts/clean_languages.py -in data/repositories.json
     - name: Build
       run: hugo --minify
+    - name: Copy data for publishing
+      run: |
+        cp data/repositories.json ./public
     - name: Deploy
       uses: peaceiris/actions-gh-pages@v4
       if: ${{ github.ref == 'refs/heads/master' }}
